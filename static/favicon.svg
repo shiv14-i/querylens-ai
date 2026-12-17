@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="QueryLens AI logo">
+  <defs>
+    <linearGradient id="ql-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#6366f1"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#ql-grad)"/>
+  <ellipse cx="29" cy="22" rx="13" ry="5" fill="none" stroke="#04111d" stroke-width="3.2"/>
+  <path d="M16 22v14c0 2.8 5.8 5 13 5" fill="none" stroke="#04111d" stroke-width="3.2" stroke-linecap="round"/>
+  <path d="M42 22v7" fill="none" stroke="#04111d" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="40" cy="40" r="8.5" fill="#04111d" opacity="0.18" stroke="#04111d" stroke-width="3.2"/>
+  <path d="M46.5 46.5l5.5 5.5" stroke="#04111d" stroke-width="4" stroke-linecap="round"/>
+</svg>

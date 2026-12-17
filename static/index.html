@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="QueryLens AI — Natural Language to Read-Only SQL, Pandas Statistics, Matplotlib Charts, and Token Telemetry powered by FastAPI and Gemini.">
+  <title>QueryLens AI | Natural Language to SQL &amp; Analytics Copilot</title>
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand">
+        <img src="/static/favicon.svg" alt="" width="42" height="42" class="brand-logo">
+        <div>
+          <p class="brand-name">QueryLens AI</p>
+          <p class="brand-sub">Natural-Language SQL &amp; Analytics Copilot</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <span id="mode-pill" class="pill pill-muted">Checking mode…</span>
+        <a class="header-link" href="/docs" target="_blank" rel="noopener noreferrer">Swagger API</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="page-shell" tabindex="-1">
+    <section class="hero-card" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow">FastAPI · Gemini · SQLite · Pandas · Matplotlib</p>
+        <h1 id="hero-title">Turn Plain English into Safe SQL, Statistics &amp; Visual Insights</h1>
+        <p class="hero-lead">
+          Query your pre-seeded SaaS database or upload your own CSV. Every question generates validated read-only SQL, Pandas/NumPy statistics, an auto-rendered Matplotlib chart, and real-time token telemetry.
+        </p>
+      </div>
+      <ul class="capability-grid" aria-label="Core capabilities">
+        <li class="capability-item">
+          <strong>Gemini Structured SQL</strong>
+          <span>Pydantic schema output with 1-step self-repair</span>
+        </li>
+        <li class="capability-item">
+          <strong>Read-Only Guardrails</strong>
+          <span>Blocks DML/DDL &amp; runs SQLite <code>?mode=ro</code></span>
+        </li>
+        <li class="capability-item">
+          <strong>Pandas + Matplotlib</strong>
+          <span>Summary stats &amp; auto bar/line PNG charts</span>
+        </li>
+        <li class="capability-item">
+          <strong>Token &amp; Cost Audit</strong>
+          <span>Logs tokens, USD cost &amp; latency in SQL</span>
+        </li>
+      </ul>
+    </section>
+
+    <div class="layout">
+      <div class="primary-column">
+        <section class="card workbench-card" aria-labelledby="workbench-heading">
+          <h2 id="workbench-heading">Ask Your Database</h2>
+
+          <form id="query-form" class="stack" novalidate>
+            <div class="field">
+              <label for="question-input">Analytics Question <span aria-hidden="true">*</span></label>
+              <span id="question-help" class="hint">
+                Ask about revenue by product category, monthly trends, customer regions, refunds, or token usage.
+              </span>
+              <textarea
+                id="question-input"
+                name="question"
+                rows="2"
+                minlength="3"
+                maxlength="500"
+                aria-describedby="question-help question-error"
+                required
+                placeholder="e.g., What is our monthly revenue trend for completed orders?"
+              ></textarea>
+              <p id="question-error" class="field-error" hidden></p>
+            </div>
+
+            <div class="button-row">
+              <button id="ask-btn" type="submit" class="btn-primary">Run AI Query</button>
+              <progress id="query-progress" class="inline-progress" hidden aria-label="Running query"></progress>
+            </div>
+          </form>
+
+          <div class="presets" aria-label="Sample questions">
+            <span class="presets-label">Try a prompt:</span>
+            <button type="button" class="chip" data-prompt="Show revenue and units sold by product category">Revenue by category</button>
+            <button type="button" class="chip" data-prompt="What is our monthly revenue trend over time?">Monthly trend</button>
+            <button type="button" class="chip" data-prompt="Compare customer count and revenue by region">Revenue by region</button>
+            <button type="button" class="chip" data-prompt="Show top customers by total completed spend">Top customers</button>
+            <button type="button" class="chip" data-prompt="Summarize token usage and latency from query logs">Token telemetry</button>
+          </div>
+        </section>
+
+        <div id="status-region" class="visually-hidden" aria-live="polite"></div>
+        <div id="error-banner" role="alert" class="alert-error" hidden></div>
+
+        <section id="empty-preview" class="card preview-card" aria-labelledby="preview-heading">
+          <div class="preview-header">
+            <div>
+              <h2 id="preview-heading">How Every Query Runs</h2>
+              <p class="hint">Click any prompt chip above or run a sample analysis to inspect live SQL, charts, and metrics.</p>
+            </div>
+            <button type="button" id="sample-run-btn" class="btn-secondary">Run Sample Analysis</button>
+          </div>
+          <ol class="pipeline-steps">
+            <li class="pipeline-step">
+              <span class="step-num" aria-hidden="true">01</span>
+              <div>
+                <strong>NL-to-SQL Planning</strong>
+                <p class="hint">Gemini (or local Demo fallback) inspects the SQLite schema and produces a structured query plan.</p>
+              </div>
+            </li>
+            <li class="pipeline-step">
+              <span class="step-num" aria-hidden="true">02</span>
+              <div>
+                <strong>Guardrail &amp; Read-Only Execution</strong>
+                <p class="hint">Strips comments, blocks non-SELECT statements, and runs safely on SQLite read-only connections.</p>
+              </div>
+            </li>
+            <li class="pipeline-step">
+              <span class="step-num" aria-hidden="true">03</span>
+              <div>
+                <strong>Pandas Profiling &amp; Charting</strong>
+                <p class="hint">Computes numeric statistics, renders a Matplotlib visualization, and logs token usage to SQL.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+
+        <section id="results-section" class="card" hidden aria-labelledby="results-heading">
+          <div class="results-header">
+            <h2 id="results-heading">Query Results &amp; Insights</h2>
+            <div class="telemetry-badges" id="telemetry-badges"></div>
+          </div>
+
+          <p id="explanation-text" class="explanation"></p>
+          <p id="confidence-note" class="hint"></p>
+
+          <details class="sql-panel" open>
+            <summary>Generated Read-Only SQL (editable)</summary>
+            <form id="sql-form" class="stack-sm">
+              <label for="sql-editor" class="visually-hidden">SQL Query Editor</label>
+              <textarea id="sql-editor" name="sql" rows="4" spellcheck="false" autocorrect="off" autocapitalize="none"></textarea>
+              <div class="button-row">
+                <button type="submit" class="btn-secondary">Re-run SQL (Read-Only)</button>
+                <button type="button" id="copy-sql-btn" class="btn-ghost">Copy SQL</button>
+              </div>
+            </form>
+          </details>
+
+          <figure id="chart-figure" class="chart-figure" hidden>
+            <img id="chart-img" src="" alt="">
+            <figcaption id="chart-caption" class="hint"></figcaption>
+          </figure>
+
+          <div id="stats-grid" class="stats-grid"></div>
+
+          <div id="table-region" tabindex="0" role="region" aria-labelledby="results-table-caption" class="table-wrapper">
+            <table id="results-table">
+              <caption id="results-table-caption">Query output rows</caption>
+              <thead></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <aside class="sidebar">
+        <section class="card">
+          <h2>Token &amp; Latency Telemetry</h2>
+          <div id="metrics-grid" class="metrics-grid">
+            <div class="metric-box"><span class="metric-label">Queries</span><strong id="m-queries">0</strong></div>
+            <div class="metric-box"><span class="metric-label">Success Rate</span><strong id="m-rate">0%</strong></div>
+            <div class="metric-box"><span class="metric-label">Total Tokens</span><strong id="m-tokens">0</strong></div>
+            <div class="metric-box"><span class="metric-label">Avg Latency</span><strong id="m-latency">0 ms</strong></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Upload Your Own CSV</h2>
+          <p class="hint">Import any CSV (up to 5 MB) into SQLite and query it in plain English immediately.</p>
+          <form id="csv-form" class="stack-sm">
+            <div class="field">
+              <label for="csv-file">CSV Dataset</label>
+              <input id="csv-file" name="file" type="file" accept=".csv,text/csv" required>
+            </div>
+            <button type="submit" class="btn-secondary">Import CSV Table</button>
+            <p id="csv-status" class="hint"></p>
+          </form>
+        </section>
+
+        <section class="card">
+          <h2>Database Schema</h2>
+          <div id="schema-list" class="schema-list"></div>
+        </section>
+
+        <section class="card">
+          <h2>Recent Query Audit Log</h2>
+          <ul id="recent-logs" class="recent-logs"></ul>
+        </section>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p>QueryLens AI · Built with FastAPI, Gemini API, SQLite, Pandas &amp; Matplotlib · Read-only SQL guardrails active.</p>
+  </footer>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
